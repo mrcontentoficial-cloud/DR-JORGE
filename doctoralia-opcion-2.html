@@ -1109,6 +1109,7 @@ document.getElementById('leadForm').addEventListener('submit', (ev) => {
   const slot = dock.parentElement;
   const navEl = document.getElementById('nav');
   const mq = matchMedia('(max-width:980px)');
+  const contact = document.getElementById('contacto');
   let docked = false, userMin = null;
   const setMin = m => dock.classList.toggle('min', m);
   function place() {
@@ -1121,6 +1122,7 @@ document.getElementById('leadForm').addEventListener('submit', (ev) => {
   function undock() {
     docked = false;
     dock.classList.remove('docked', 'min');
+    delete dock.dataset.m;
     document.body.classList.remove('dock-on');
     dock.style.left = dock.style.width = dock.style.top = slot.style.height = '';
   }
@@ -1134,11 +1136,19 @@ document.getElementById('leadForm').addEventListener('submit', (ev) => {
       slot.style.height = slot.offsetHeight + 'px';
       dock.classList.add('docked', 'in');
       document.body.classList.add('dock-on');
-      setMin(mq.matches ? true : !!userMin);
     } else if (!should && docked) {
       undock();
     }
-    if (docked) place();
+    if (docked) {
+      if (mq.matches) { if (!dock.dataset.m) { setMin(true); dock.dataset.m = 1; } }
+      else {
+        // En Contacto se hace pequeña para no tapar el formulario
+        const c = contact.getBoundingClientRect();
+        const enContacto = c.top < innerHeight * 0.6 && c.bottom > navH + 120;
+        setMin(userMin !== null ? userMin : enContacto);
+      }
+      place();
+    }
   }
   dock.querySelector('.dock-min').addEventListener('click', () => { setMin(true); if (!mq.matches) userMin = true; });
   dock.querySelector('.dock-bar').addEventListener('click', () => { setMin(false); if (!mq.matches) userMin = false; });
