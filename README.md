@@ -9,7 +9,7 @@ Sitio de un solo archivo: [`index.html`](index.html) (HTML + CSS + JS embebidos,
 - **Especialidad:** Cirujano Gastrointestinal y Laparoscopista
 - **Certificación:** Colegio Mexicano de Cirugía General
 - **Teléfono / WhatsApp:** +52 477 541 5614 (`tel:+524775415614`, `https://wa.me/524775415614`)
-- **Sedes:** León (Clínica del Parque) e Irapuato (Médica Insurgentes)
+- **Sedes:** León (Hospital La Luz) e Irapuato (Médica Insurgentes)
 - **Paleta:** verde sage/olivo `#6F8F4E`, bosque `#3C5132`, crema `#F3EEE1` (tomada de las gráficas de marca de IG)
 
 ## Fotos reales (ya integradas en `assets/`)
