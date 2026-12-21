@@ -335,12 +335,23 @@ section{position:relative}
 /* ===== CONTACTO ===== */
 .contact{padding:90px 0;background:
   radial-gradient(800px 500px at 100% 0%,var(--mint-soft),transparent 60%),var(--bg)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,4rem);row-gap:0;align-items:start;grid-template-areas:"head head" "cinfos form"}
-.contact-head{grid-area:head}
-.cinfos{grid-area:cinfos}
-.contact-grid .form{grid-area:form}
-.contact h2{font-size:clamp(2rem,4.2vw,2.8rem);font-weight:800;margin-bottom:1rem}
-.contact .lead{color:var(--muted);font-size:1.08rem;margin-bottom:2rem}
+/* Contacto directo (después de la agenda en línea) */
+.contact{padding:80px 0 90px}
+.contact-alt-head{margin-bottom:40px}
+.contact-alt-head h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem;max-width:980px;margin:0 auto}
+.cgrid .cinfo{margin-bottom:0;align-items:center}
+.ccard{display:flex;flex-direction:column;gap:1.1rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);transition:.25s}
+.ccard:hover{box-shadow:var(--shadow)}
+.ccard .top{display:flex;gap:1rem;align-items:center}
+.ccard .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--mint-soft);color:var(--brand-dark)}
+.ccard .ic svg{width:26px;height:26px}
+.ccard .ic-wa{background:#e3f9ea;color:#1faa54}
+.ccard b{display:block;font-family:var(--font-display);color:var(--ink);font-size:1.08rem}
+.ccard .top span{font-size:.92rem;color:var(--muted)}
+.ccard .btn{justify-content:center;gap:.55rem}
+.ccard .btn svg{width:1.15em;height:1.15em}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
 .cinfo{display:flex;gap:1rem;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1.2rem 1.3rem;margin-bottom:1rem;transition:.25s}
 .cinfo:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
 .cinfo .ic{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--mint-soft);color:var(--brand-dark)}
@@ -349,19 +360,6 @@ section{position:relative}
 .cinfo .x span{font-size:.92rem;color:var(--muted)}
 .cinfo .pill{font-size:.72rem;font-weight:700;color:var(--brand-dark);background:var(--mint-soft);padding:.2rem .6rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
 
-.form{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
-.form h3{font-size:1.35rem;margin-bottom:.4rem}
-.form > p{color:var(--muted);font-size:.93rem;margin-bottom:1.4rem}
-.field{margin-bottom:1rem}
-.field label{display:block;font-weight:600;font-size:.88rem;color:var(--ink);margin-bottom:.4rem}
-.field input,.field textarea,.field select{
-  width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;
-  font-family:var(--font-body);font-size:.97rem;color:var(--ink);background:var(--bg);transition:.2s;
-}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand-light);background:#fff;box-shadow:0 0 0 4px rgba(22,184,138,.12)}
-.field textarea{resize:vertical;min-height:90px}
-.form .btn{width:100%;margin-top:.4rem}
-.form .micro{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.9rem}
 
 /* ===== Banner CTA ===== */
 .cta-banner{background:linear-gradient(135deg,var(--brand),var(--brand-dark));border-radius:var(--radius);padding:clamp(2.4rem,5vw,3.6rem);text-align:center;color:#fff;position:relative;overflow:hidden}
@@ -440,10 +438,6 @@ section{position:relative}
 }
 @media(max-width:920px){
   .why-grid{grid-template-columns:1fr}
-  .contact-grid{display:flex;flex-direction:column;grid-template-areas:none}
-  .contact-head{order:1}
-  .contact-grid .form{order:2}
-  .cinfos{order:3}
   /* Hero móvil: banner completo arriba + info debajo (legible) */
   .hero{padding-top:80px}
   .hero-banner{max-width:none}
@@ -772,77 +766,37 @@ section{position:relative}
 
 <section class="contact" id="contacto">
   <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-head">
-        <span class="kicker reveal" style="color:var(--brand);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem">Contacto</span>
-        <h2 class="reveal d1">Agenda tu valoración hoy</h2>
-        <p class="lead reveal d2">Estoy para ayudarte. Escríbeme por WhatsApp, llámame o déjame tus datos y yo te contacto. Resolvemos tu caso con la atención que mereces.</p>
+    <div class="head contact-alt-head">
+      <span class="kicker reveal">Contacto</span>
+      <h2 class="reveal d1">¿Prefieres contactarme directamente?</h2>
+      <p class="reveal d2">Escríbeme por WhatsApp, llama a urgencias o visítame en cualquiera de mis consultorios. Te respondo en minutos.</p>
+    </div>
+
+    <div class="cgrid">
+      <div class="ccard reveal">
+        <div class="top"><span class="ic ic-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.68-1.42 1.32-1.95 1.36-.5.04-.95.22-3.2-.67-2.7-1.06-4.4-3.84-4.53-4.02-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.81 2 .88 2.14.07.13.12.29.02.47-.46.91-.94.87-.69 1.3.94 1.61 1.9 2.13 3.32 2.84.24.12.38.1.52-.06.18-.18.67-.78.85-1.05Z"/></svg></span><div><b>WhatsApp · Citas</b><span>+52 477 541 5614 · respondemos en minutos</span></div></div>
+        <a class="btn btn-wa" href="https://wa.me/524775415614?text=Hola%20Dr.%20Jorge%2C%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.68-1.42 1.32-1.95 1.36-.5.04-.95.22-3.2-.67-2.7-1.06-4.4-3.84-4.53-4.02-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.81 2 .88 2.14.07.13.12.29.02.47-.46.91-.94.87-.69 1.3.94 1.61 1.9 2.13 3.32 2.84.24.12.38.1.52-.06.18-.18.67-.78.85-1.05Z"/></svg> Escribir por WhatsApp</a>
       </div>
-      <div class="cinfos">
-        <a class="cinfo reveal" href="https://wa.me/524775415614?text=Hola%20Dr.%20Jorge%2C%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.68-1.42 1.32-1.95 1.36-.5.04-.95.22-3.2-.67-2.7-1.06-4.4-3.84-4.53-4.02-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.81 2 .88 2.14.07.13.12.29.02.47-.46.91-.94.87-.69 1.3.94 1.61 1.9 2.13 3.32 2.84.24.12.38.1.52-.06.18-.18.67-.78.85-1.05Z"/></svg></span>
-          <div class="x"><b>WhatsApp · Citas</b><span>+52 477 541 5614 · respondemos en minutos</span></div>
-        </a>
-
-        <a class="cinfo reveal d1" href="tel:+524621236465">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5c0-1.1.9-2 2-2h2.5c.5 0 .9.34 1 .82l.9 4a1 1 0 0 1-.29.95l-1.7 1.7a14 14 0 0 0 6.1 6.1l1.7-1.7a1 1 0 0 1 .95-.29l4 .9c.48.11.82.5.82 1V19a2 2 0 0 1-2 2h-1C9.7 21 3 14.3 3 6V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-          <div class="x"><b>Urgencias · 24 h</b><span>+52 462 123 6465</span></div>
-        </a>
-
-        <a class="cinfo reveal d2" href="https://www.google.com/maps/dir/?api=1&destination=Hospital%20La%20Luz%2C%20H%C3%A9roes%20de%20la%20Independencia%201913-A%2C%20Le%C3%B3n%2C%20Gto" target="_blank" rel="noopener">
+      <div class="ccard reveal d1">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5c0-1.1.9-2 2-2h2.5c.5 0 .9.34 1 .82l.9 4a1 1 0 0 1-.29.95l-1.7 1.7a14 14 0 0 0 6.1 6.1l1.7-1.7a1 1 0 0 1 .95-.29l4 .9c.48.11.82.5.82 1V19a2 2 0 0 1-2 2h-1C9.7 21 3 14.3 3 6V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Urgencias · 24 h</b><span>+52 462 123 6465 · atención inmediata</span></div></div>
+        <a class="btn btn-ghost" href="tel:+524621236465"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5c0-1.1.9-2 2-2h2.5c.5 0 .9.34 1 .82l.9 4a1 1 0 0 1-.29.95l-1.7 1.7a14 14 0 0 0 6.1 6.1l1.7-1.7a1 1 0 0 1 .95-.29l4 .9c.48.11.82.5.82 1V19a2 2 0 0 1-2 2h-1C9.7 21 3 14.3 3 6V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Llamar ahora</a>
+      </div>
+        <a class="cinfo reveal d1" href="https://www.google.com/maps/dir/?api=1&destination=Hospital%20La%20Luz%2C%20H%C3%A9roes%20de%20la%20Independencia%201913-A%2C%20Le%C3%B3n%2C%20Gto" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.3-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 4.5C19 16.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></span>
           <div class="x"><b>Consultorio · León, Gto.</b><span>Hospital La Luz · Héroes de la Independencia 1913-A, León, Gto. <span class="pill">cómo llegar</span></span></div>
         </a>
-
         <a class="cinfo reveal d2" href="https://www.google.com/maps/dir/?api=1&destination=M%C3%A9dica%20Insurgentes%2C%20Av.%20de%20los%20Insurgentes%20237%2C%20Irapuato%2C%20Guanajuato" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.3-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 4.5C19 16.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.9"/></svg></span>
           <div class="x"><b>Consultorio · Irapuato, Gto.</b><span>Médica Insurgentes · Av. de los Insurgentes #237, Irapuato, Gto. <span class="pill">cómo llegar</span></span></div>
         </a>
-
-        <a class="cinfo reveal d3" href="https://www.instagram.com/dr.jorgereyes.cirujano/" target="_blank" rel="noopener">
+        <a class="cinfo reveal d2" href="https://www.instagram.com/dr.jorgereyes.cirujano/" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span>
           <div class="x"><b>Instagram</b><span>@dr.jorgereyes.cirujano</span></div>
         </a>
-
         <a class="cinfo reveal d3" href="https://www.facebook.com/profile.php?id=61590257170884&locale=es_LA" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.5v8h3Z"/></svg></span>
           <div class="x"><b>Facebook</b><span>Dr. Jorge Reyes</span></div>
         </a>
-      </div>
-
-      <!-- Formulario que arma un mensaje de WhatsApp -->
-      <form class="form reveal d2" id="leadForm">
-        <h3>Solicita tu cita</h3>
-        <p>Déjame tus datos y te contacto por WhatsApp lo antes posible.</p>
-        <div class="field">
-          <label for="nombre">Nombre completo</label>
-          <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
-        </div>
-        <div class="field">
-          <label for="tel">Teléfono / WhatsApp</label>
-          <input id="tel" name="tel" type="tel" placeholder="10 dígitos" required />
-        </div>
-        <div class="field">
-          <label for="motivo">¿Qué necesitas?</label>
-          <select id="motivo" name="motivo">
-            <option>Valoración general</option>
-            <option>Cirugía de vesícula</option>
-            <option>Hernia</option>
-            <option>Reflujo / hernia hiatal</option>
-            <option>Apéndice / urgencia</option>
-            <option>Otra / segunda opinión</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="msg">Mensaje (opcional)</label>
-          <textarea id="msg" name="msg" placeholder="Cuéntame brevemente tu caso..."></textarea>
-        </div>
-        <button class="btn btn-wa" type="submit">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
-          Enviar por WhatsApp
-        </button>
-        <p class="micro">Al enviar se abrirá WhatsApp con tu mensaje listo para el Dr. Jorge.</p>
-      </form>
     </div>
   </div>
 </section>
@@ -1127,17 +1081,6 @@ addEventListener('resize', sweep);
 /* Año footer */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Formulario -> WhatsApp */
-document.getElementById('leadForm').addEventListener('submit', (ev) => {
-  ev.preventDefault();
-  const f = ev.target;
-  const txt = `Hola Dr. Jorge, soy *${f.nombre.value}*.%0A`
-    + `Tel: ${f.tel.value}%0A`
-    + `Motivo: ${f.motivo.value}%0A`
-    + (f.msg.value ? `Mensaje: ${f.msg.value}%0A` : '')
-    + `Me gustaría agendar una valoración.`;
-  window.open(`https://wa.me/524775415614?text=${txt}`, '_blank');
-});
 </script>
 <script>!function($_x,_s,id){var js,fjs=$_x.getElementsByTagName(_s)[0];if(!$_x.getElementById(id)){js = $_x.createElement(_s);js.id = id;js.src = "//platform.docplanner.com/js/widget.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","zl-widget-s");</script>
 
