@@ -520,31 +520,15 @@ section{position:relative}
 .agenda-list li{display:flex;gap:.7rem;align-items:center;font-weight:500}
 .agenda-list svg{flex:none;width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(255,255,255,.14);color:var(--mint)}
 .agenda-list b{color:#F5B301;letter-spacing:.05em;margin-right:.3rem}
-.agenda-widget{width:min(100%,370px);justify-self:center}
-.doc-dock{position:relative;background:var(--white);border-radius:var(--radius);padding:1.2rem 1rem;box-shadow:var(--shadow-lg)}
-.dock-body{display:flex;justify-content:center;min-height:292px}
-.dock-min,.dock-bar{display:none;font:inherit;cursor:pointer;border:0}
-/* Fija al llegar a ella (como la barra de arriba) */
-.doc-dock.docked{position:fixed;z-index:95;box-shadow:0 24px 60px -18px rgba(7,59,45,.55);border:1px solid var(--line)}
-.doc-dock.docked .dock-min{display:grid;place-items:center;position:absolute;top:-13px;right:-13px;width:34px;height:34px;border-radius:50%;background:var(--brand-dark);color:#fff;box-shadow:0 8px 18px -6px rgba(7,59,45,.6);transition:.2s}
-.doc-dock.docked .dock-min:hover{background:var(--brand-darker);transform:scale(1.08)}
-.dock-min svg{width:18px;height:18px}
-.doc-dock.docked.min{padding:.55rem}
-.doc-dock.docked.min .dock-body,.doc-dock.docked.min .dock-min{display:none}
-.doc-dock.docked.min .dock-bar{display:flex}
-.dock-bar{width:100%;align-items:center;gap:.7rem;background:none;text-align:left;color:var(--body)}
-.dock-bar .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--mint-soft);color:var(--brand-dark)}
-.dock-bar .ic svg{width:22px;height:22px}
-.dock-bar .t{flex:1;min-width:0;line-height:1.25}
-.dock-bar b{display:block;font-family:var(--font-display);color:var(--ink);font-size:.95rem}
-.dock-bar small{font-size:.8rem;color:var(--muted)}
-.dock-bar .stars{color:#F5B301;letter-spacing:.04em}
-.dock-bar .go{flex:none;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;padding:.6rem 1rem;border-radius:999px;transition:.2s}
-.dock-bar:hover .go{background:var(--brand-dark)}
-@media(max-width:920px){.agenda-grid{grid-template-columns:1fr}}
+.agenda-slot{width:min(100%,370px);min-height:300px;justify-self:end}
+/* Widget de Doctoralia fijo en pantalla en todo momento */
+.doc-dock{position:fixed;z-index:95;top:100px;right:max(22px,calc((100vw - 1180px)/2 + 22px));width:370px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:0 24px 60px -18px rgba(7,59,45,.55)}
+.dock-body{display:flex;justify-content:center;min-height:300px}
+@media(max-width:920px){.agenda-grid{grid-template-columns:1fr}.agenda-slot{display:none}}
 @media(max-width:980px){
-  .doc-dock.docked{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto!important;max-width:460px;margin:0 auto}
-  .dock-on .wa-float{bottom:96px}
+  .doc-dock{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-width:420px;margin:0 auto;padding:.5rem;border-radius:18px}
+  .wa-float{bottom:calc(var(--dock-h,380px) + 22px)}
+  .footer{padding-bottom:calc(var(--dock-h,380px) + 30px)}
 }
 
 </style>
@@ -747,17 +731,7 @@ section{position:relative}
           <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>★★★★★</b> pacientes que ya lo calificaron en Doctoralia</span></li>
         </ul>
       </div>
-      <div class="agenda-widget">
-        <div class="doc-dock reveal d2" id="docDock">
-          <button class="dock-min" type="button" aria-label="Minimizar agenda"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
-          <button class="dock-bar" type="button" aria-label="Ver horarios disponibles">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-            <span class="t"><b>Agenda tu cita en línea</b><small><span class="stars">★★★★★</span> en Doctoralia</small></span>
-            <span class="go">Ver horarios</span>
-          </button>
-          <div class="dock-body"><a id="zl-url" class="zl-url" href="https://www.doctoralia.com.mx/perfil/jorge-reyes-sanchez-2" rel="nofollow" data-zlw-doctor="jorge-reyes-sanchez-2" data-zlw-type="big" data-zlw-opinion="true" data-zlw-hide-branding="true" data-zlw-saas-only="true" data-zlw-a11y-title="Widget de reserva de citas médicas">Reserve una cita</a></div>
-        </div>
-      </div>
+      <div class="agenda-slot" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -1005,6 +979,11 @@ section{position:relative}
   </div>
 </footer>
 
+<!-- ================= Agenda Doctoralia (fija) ================= -->
+<aside class="doc-dock" id="docDock" aria-label="Agenda tu cita en Doctoralia">
+  <div class="dock-body"><a id="zl-url" class="zl-url" href="https://www.doctoralia.com.mx/perfil/jorge-reyes-sanchez-2" rel="nofollow" data-zlw-doctor="jorge-reyes-sanchez-2" data-zlw-type="big" data-zlw-opinion="true" data-zlw-hide-branding="true" data-zlw-saas-only="true" data-zlw-a11y-title="Widget de reserva de citas médicas">Reserve una cita</a></div>
+</aside>
+
 <!-- ================= WhatsApp flotante ================= -->
 <a class="wa-float" href="https://wa.me/524775415614?text=Hola%20Dr.%20Jorge%2C%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.68-1.42 1.32-1.95 1.36-.5.04-.95.22-3.2-.67-2.7-1.06-4.4-3.84-4.53-4.02-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.81 2 .88 2.14.07.13.12.29.02.47-.09.18-.14.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.54.15.27.67 1.1 1.43 1.78.98.88 1.81 1.15 2.07 1.28.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.11.07.62-.17 1.31Z"/></svg>
@@ -1100,59 +1079,14 @@ document.getElementById('leadForm').addEventListener('submit', (ev) => {
 <script>!function($_x,_s,id){var js,fjs=$_x.getElementsByTagName(_s)[0];if(!$_x.getElementById(id)){js = $_x.createElement(_s);js.id = id;js.src = "//platform.docplanner.com/js/widget.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","zl-widget-s");</script>
 
 <script>
-/* Agenda de Doctoralia: se queda fija al llegar a ella */
+/* Agenda de Doctoralia: altura del widget fijo (para dejarle espacio en celular) */
 (() => {
-  const dock = document.getElementById('docDock');
-  if (!dock) return;
-  const slot = dock.parentElement;
-  const navEl = document.getElementById('nav');
-  const mq = matchMedia('(max-width:980px)');
-  const contact = document.getElementById('contacto');
-  let docked = false, userMin = null;
-  const setMin = m => dock.classList.toggle('min', m);
-  function place() {
-    if (mq.matches) return;
-    const r = slot.getBoundingClientRect();
-    dock.style.left = r.left + 'px';
-    dock.style.width = r.width + 'px';
-    dock.style.top = (navEl.offsetHeight + 16) + 'px';
-  }
-  function undock() {
-    docked = false;
-    dock.classList.remove('docked', 'min');
-    delete dock.dataset.m;
-    document.body.classList.remove('dock-on');
-    dock.style.left = dock.style.width = dock.style.top = slot.style.height = '';
-  }
-  function check() {
-    const r = slot.getBoundingClientRect();
-    const navH = navEl.offsetHeight;
-    // Escritorio: se fija cuando llega a la barra de arriba. Teléfono: cuando ya pasó.
-    const should = mq.matches ? r.bottom < navH : r.top < navH + 16;
-    if (should && !docked) {
-      docked = true;
-      slot.style.height = slot.offsetHeight + 'px';
-      dock.classList.add('docked', 'in');
-      document.body.classList.add('dock-on');
-    } else if (!should && docked) {
-      undock();
-    }
-    if (docked) {
-      if (mq.matches) { if (!dock.dataset.m) { setMin(true); dock.dataset.m = 1; } }
-      else {
-        // En Contacto se hace pequeña para no tapar el formulario
-        const c = contact.getBoundingClientRect();
-        const enContacto = c.top < innerHeight * 0.6 && c.bottom > navH + 120;
-        setMin(userMin !== null ? userMin : enContacto);
-      }
-      place();
-    }
-  }
-  dock.querySelector('.dock-min').addEventListener('click', () => { setMin(true); if (!mq.matches) userMin = true; });
-  dock.querySelector('.dock-bar').addEventListener('click', () => { setMin(false); if (!mq.matches) userMin = false; });
-  addEventListener('scroll', check, { passive: true });
-  addEventListener('resize', () => { undock(); check(); });
-  check();
+  const d = document.getElementById('docDock');
+  if (!d) return;
+  const set = () => document.documentElement.style.setProperty('--dock-h', d.offsetHeight + 'px');
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(d);
+  addEventListener('resize', set);
 })();
 </script>
 </body>
